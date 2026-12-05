@@ -1,16 +1,17 @@
-# SHADOWLINE — Rooftop Run (Original Edition)
-
+# SHADOWLINE — Rooftop Run
 
 ## ▶️ [Play in your browser](https://ziadshaaban1234.github.io/shadowline-rooftop-run/web-build/)
 
-A self-contained 2D parkour chase prototype built with **Godot 4.2+**. The project focuses on quick, readable rooftop movement, timing-based obstacles, a pursuer, collectibles, and a three-sector escape run.
+Keyboard controls: `Space` / `W` / `↑` to jump, `S` / `↓` to slide, `P` / `Esc` to pause. Click once on the page first so the sound can start.
 
-> This is an original genre-inspired project. It does not include or reproduce Vector's proprietary characters, level layouts, animations, artwork, audio, names, or dialogue. Characters and scenery in this project are drawn procedurally in GDScript and the sound effects/music are synthesized at runtime.
+A self-contained 2D parkour chase prototype built with **Godot 4.7+**. The project focuses on quick, readable rooftop movement, timing-based obstacles, a pursuer, collectibles, and a three-sector escape run.
+
+> Original project: all characters and scenery are drawn procedurally in GDScript, and sound effects and music are synthesized at runtime.
 
 ## Run the project
 
-1. Install Godot **4.2 or newer**.
-2. Extract this ZIP to a folder.
+1. Install Godot **4.7 or newer**.
+2. Clone the repo or download it as a ZIP, then extract it to a folder.
 3. Open Godot Project Manager → **Import** → select `project.godot` inside this folder.
 4. Open the project and press **F6** to run the main scene, or **F5** to run the project.
 
@@ -27,7 +28,7 @@ No external asset downloads or third-party plugins are required.
 
 On touch devices, use the on-screen **JUMP** and **SLIDE** buttons, or swipe up to jump and down to slide. Hold the buttons to extend the action where supported.
 
-Movement is now stateful rather than a single fixed jump/slide timer: tap or briefly hold jump for variable height, hold Down to sustain a slide and release into recovery, and hold Down in mid-air for a fast-drop. Jump buffering and coyote time help with rooftop transitions. A fresh key press is required for each jump; holding jump will not auto-repeat on landing. A contextual cue at the bottom of the screen calls out the next low or overhead obstacle before it reaches the runner.
+Movement is stateful rather than a single fixed jump/slide timer: tap or briefly hold jump for variable height, hold Down to sustain a slide and release into recovery, and hold Down in mid-air for a fast-drop. Jump buffering and coyote time help with rooftop transitions. A fresh key press is required for each jump; holding jump will not auto-repeat on landing. A contextual cue at the bottom of the screen calls out the next low or overhead obstacle before it reaches the runner.
 
 ## Gameplay systems
 
@@ -50,15 +51,16 @@ Movement is now stateful rather than a single fixed jump/slide timer: tap or bri
 
 ## Technical notes
 
-- Engine: Godot 4.2+ (GL Compatibility renderer).
+- Engine: Godot 4.7+ (GL Compatibility renderer).
 - Main scene: `main_menu.tscn`.
 - All runtime assets are generated in code; the supplied `icon.svg` is an original project icon.
 - Player profile is written under the Godot `user://` directory as `shadowline_profile.cfg`.
+- The web build is exported without thread support and hosted on GitHub Pages from the `gh-pages` branch.
 
-## Known verification limitation
+## Verification
 
-The source project was inspected and statically checked in the packaging environment, but a Godot executable was not installed there. Therefore a live editor import, runtime play-test, and platform export could not be performed in this environment. Open the project in Godot to let the engine perform its own import and parser checks.
+Tested in Godot 4.7.2 (editor run and Web export). The web build runs in the browser and is hosted on GitHub Pages.
 
-## What this ZIP contains
+## What this repository contains
 
-This is the complete editable Godot **source project**. It is not a precompiled `.exe` or Android `.apk`; use Godot's editor/export workflow to create platform builds. On Windows, `RUN_ON_WINDOWS.bat` starts the project when Godot 4.2+ is available on `PATH`.
+This is the complete editable Godot **source project**. It is not a precompiled `.exe` or Android `.apk`; use Godot's editor/export workflow to create platform builds. On Windows, `RUN_ON_WINDOWS.bat` starts the project when Godot 4.7+ is available on `PATH`.

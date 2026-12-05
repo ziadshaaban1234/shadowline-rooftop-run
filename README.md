@@ -1,5 +1,8 @@
 # SHADOWLINE — Rooftop Run (Original Edition)
 
+
+## ▶️ [Play in your browser](https://ziadshaaban1234.github.io/shadowline-rooftop-run/web-build/)
+
 A self-contained 2D parkour chase prototype built with **Godot 4.2+**. The project focuses on quick, readable rooftop movement, timing-based obstacles, a pursuer, collectibles, and a three-sector escape run.
 
 > This is an original genre-inspired project. It does not include or reproduce Vector's proprietary characters, level layouts, animations, artwork, audio, names, or dialogue. Characters and scenery in this project are drawn procedurally in GDScript and the sound effects/music are synthesized at runtime.

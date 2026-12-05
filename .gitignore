@@ -2,3 +2,6 @@
 .export/
 *.tmp
 *.log
+hhci.zip
+*.pptx
+web-build/

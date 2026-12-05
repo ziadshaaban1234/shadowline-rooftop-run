@@ -1,0 +1,367 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game.gd" id="1_game"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="Panel" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 76.0
+grow_horizontal = 2
+
+[node name="ScoreLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 215.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.27, 0.88, 0.82, 1)
+theme_override_font_sizes/font_size = 21
+text = "Score: 0"
+
+[node name="ComboLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 0
+offset_left = 215.0
+offset_top = 18.0
+offset_right = 335.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.64, 0.75, 0.80, 1)
+theme_override_font_sizes/font_size = 17
+text = "×1 Combo"
+
+[node name="LivesLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 16.0
+offset_right = 540.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.94, 0.39, 0.44, 1)
+theme_override_font_sizes/font_size = 21
+text = "Lives: ♥ ♥ ♥"
+
+[node name="LevelLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 0
+offset_left = 555.0
+offset_top = 16.0
+offset_right = 705.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.92, 0.97, 0.98, 1)
+theme_override_font_sizes/font_size = 20
+text = "Sector 1/3"
+
+[node name="TimerLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 0
+offset_left = 720.0
+offset_top = 16.0
+offset_right = 825.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.46, 0.88, 0.64, 1)
+theme_override_font_sizes/font_size = 21
+text = "48s"
+
+[node name="ProgressBar" type="ProgressBar" parent="HUD/TopBar"]
+layout_mode = 0
+offset_left = 835.0
+offset_top = 21.0
+offset_right = 1070.0
+offset_bottom = 43.0
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="PauseButton" type="Button" parent="HUD/TopBar"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -156.0
+offset_top = 9.0
+offset_right = -16.0
+offset_bottom = 55.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 16
+text = "⏸  Pause (P)"
+
+[node name="FeedbackPill" type="Panel" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -310.0
+offset_top = 88.0
+offset_right = 310.0
+offset_bottom = 128.0
+grow_horizontal = 2
+
+[node name="FeedbackLabel" type="Label" parent="HUD/FeedbackPill"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.27, 0.88, 0.82, 1)
+theme_override_font_sizes/font_size = 17
+text = "Space / Up: Jump or Vault  •  Down / S: Slide"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+
+[node name="TouchControls" type="Control" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="JumpButton" type="Button" parent="HUD/TouchControls"]
+anchors_preset = 6
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -174.0
+offset_right = 184.0
+offset_bottom = -58.0
+text = "JUMP"
+theme_override_font_sizes/font_size = 20
+
+[node name="SlideButton" type="Button" parent="HUD/TouchControls"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -184.0
+offset_top = -174.0
+offset_right = -32.0
+offset_bottom = -58.0
+text = "SLIDE"
+theme_override_font_sizes/font_size = 20
+
+[node name="ActionHint" type="Panel" parent="HUD"]
+visible = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -64.0
+offset_right = 250.0
+offset_bottom = -22.0
+grow_horizontal = 2
+
+[node name="ActionHintLabel" type="Label" parent="HUD/ActionHint"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 3.0
+offset_right = -10.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "SPACE / ↑  JUMP     •     HOLD S / ↓  SLIDE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseOverlay" type="ColorRect" parent="HUD"]
+process_mode = 2
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.125, 0.129, 0.141, 0.45)
+
+[node name="PausePanel" type="Panel" parent="HUD/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -205.0
+offset_top = -195.0
+offset_right = 205.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseTitle" type="Label" parent="HUD/PauseOverlay/PausePanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 26.0
+offset_right = 160.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.92, 0.97, 0.98, 1)
+theme_override_font_sizes/font_size = 28
+text = "Run Paused"
+horizontal_alignment = 1
+
+[node name="PauseButtons" type="VBoxContainer" parent="HUD/PauseOverlay/PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -95.0
+offset_right = 150.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseOverlay/PausePanel/PauseButtons"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "▶   Resume Game"
+
+[node name="RestartButton" type="Button" parent="HUD/PauseOverlay/PausePanel/PauseButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "↻   Restart"
+
+[node name="MainMenuButton" type="Button" parent="HUD/PauseOverlay/PausePanel/PauseButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Main Menu"
+
+[node name="ExitButton" type="Button" parent="HUD/PauseOverlay/PausePanel/PauseButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Exit Game"
+
+[node name="EndOverlay" type="ColorRect" parent="HUD"]
+process_mode = 2
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.125, 0.129, 0.141, 0.48)
+
+[node name="EndPanel" type="Panel" parent="HUD/EndOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -205.0
+offset_right = 230.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndTitle" type="Label" parent="HUD/EndOverlay/EndPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 28.0
+offset_right = 200.0
+offset_bottom = 74.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.92, 0.97, 0.98, 1)
+theme_override_font_sizes/font_size = 32
+text = "Run Ended"
+horizontal_alignment = 1
+
+[node name="EndSummary" type="Label" parent="HUD/EndOverlay/EndPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 82.0
+offset_right = 200.0
+offset_bottom = 155.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.64, 0.75, 0.80, 1)
+theme_override_font_sizes/font_size = 18
+text = "Final Score: 0"
+horizontal_alignment = 1
+
+[node name="EndButtons" type="VBoxContainer" parent="HUD/EndOverlay/EndPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -15.0
+offset_right = 150.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="PlayAgainButton" type="Button" parent="HUD/EndOverlay/EndPanel/EndButtons"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "↻   Play Again"
+
+[node name="EndMenuButton" type="Button" parent="HUD/EndOverlay/EndPanel/EndButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Main Menu"
+
+[node name="EndExitButton" type="Button" parent="HUD/EndOverlay/EndPanel/EndButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Exit Game"
+
+[node name="RestartConfirm" type="ConfirmationDialog" parent="HUD"]
+process_mode = 2
+title = "Confirm Restart"
+initial_position = 2
+size = Vector2i(400, 145)
+ok_button_text = "Yes, Restart"
+dialog_text = "Are you sure you want to restart the run?"
+
+[node name="MenuConfirm" type="ConfirmationDialog" parent="HUD"]
+process_mode = 2
+title = "Confirm Main Menu"
+initial_position = 2
+size = Vector2i(420, 145)
+ok_button_text = "Yes, Main Menu"
+dialog_text = "Return to Main Menu? Current run progress will be lost."
+
+[node name="ExitConfirm" type="ConfirmationDialog" parent="HUD"]
+process_mode = 2
+title = "Confirm Exit"
+initial_position = 2
+size = Vector2i(390, 145)
+ok_button_text = "Yes, Exit"
+dialog_text = "Are you sure you want to exit Shadowline?"

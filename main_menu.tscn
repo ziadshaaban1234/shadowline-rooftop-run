@@ -1,0 +1,206 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="HeroCard" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -255.0
+offset_top = -285.0
+offset_right = 255.0
+offset_bottom = 285.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AccentBar" type="HBoxContainer" parent="HeroCard"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -44.0
+offset_top = 22.0
+offset_right = 44.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_override_constants/separation = 6
+
+[node name="CyanAccent" type="ColorRect" parent="HeroCard/AccentBar"]
+custom_minimum_size = Vector2(18, 5)
+layout_mode = 2
+color = Color(0.27, 0.88, 0.82, 1)
+
+[node name="CoralAccent" type="ColorRect" parent="HeroCard/AccentBar"]
+custom_minimum_size = Vector2(18, 5)
+layout_mode = 2
+color = Color(0.851, 0.188, 0.145, 1)
+
+[node name="AmberAccent" type="ColorRect" parent="HeroCard/AccentBar"]
+custom_minimum_size = Vector2(18, 5)
+layout_mode = 2
+color = Color(0.976, 0.671, 0, 1)
+
+[node name="MintAccent" type="ColorRect" parent="HeroCard/AccentBar"]
+custom_minimum_size = Vector2(18, 5)
+layout_mode = 2
+color = Color(0.118, 0.557, 0.243, 1)
+
+[node name="TitleLabel" type="Label" parent="HeroCard"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -230.0
+offset_top = 40.0
+offset_right = 230.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.92, 0.97, 0.98, 1)
+theme_override_font_sizes/font_size = 50
+text = "SHADOWLINE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="HeroCard"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 106.0
+offset_right = 220.0
+offset_bottom = 136.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.64, 0.75, 0.80, 1)
+theme_override_font_sizes/font_size = 16
+text = "ROOFTOP RUNNER  •  ESCAPE THE GRID"
+horizontal_alignment = 1
+
+[node name="BestScorePill" type="Panel" parent="HeroCard"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -195.0
+offset_top = 148.0
+offset_right = 195.0
+offset_bottom = 184.0
+grow_horizontal = 2
+
+[node name="HighScoreLabel" type="Label" parent="HeroCard/BestScorePill"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.27, 0.88, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+text = "Best: 0  •  Runs: 0  •  Tricks: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuBox" type="VBoxContainer" parent="HeroCard"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -72.0
+offset_right = 175.0
+offset_bottom = 248.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="StartButton" type="Button" parent="HeroCard/MenuBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "▶   Start Game"
+
+[node name="InstructionsButton" type="Button" parent="HeroCard/MenuBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Instructions & Controls"
+
+[node name="SettingsButton" type="Button" parent="HeroCard/MenuBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Settings"
+
+[node name="HCIGuideButton" type="Button" parent="HeroCard/MenuBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Game Design & Controls"
+
+[node name="ExitButton" type="Button" parent="HeroCard/MenuBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Exit Game"
+
+[node name="InstructionsDialog" type="AcceptDialog" parent="."]
+title = "Instructions & Parkour Controls"
+initial_position = 2
+size = Vector2i(620, 450)
+dialog_text = "HOW TO PLAY SHADOWLINE:\n• Sprint across the rooftops and reach the extraction beacon while the hunter closes in.\n• Read the warning at the bottom of the screen before each obstacle.\n• Collect Energy Shards to build a combo; jump through Trick Zones for bonus points.\n\nMOVEMENT CONTROLS:\n• TAP SPACE / W / UP  →  short jump; HOLD briefly  →  higher jump\n• TAP DOWN / S  →  slide; KEEP HOLDING  →  stay low; RELEASE  →  recover\n• DOWN / S IN THE AIR  →  fast-drop to a landing or lower ledge\n• Jump close to a low vent for a Speed Vault; slide under overhead bars.\n• P / ESC  →  Pause / Resume\n\nTOUCH DEVICES:\n• Use the on-screen JUMP and SLIDE buttons; hold to extend the action.\n• Swipe up to jump and swipe down to slide / fast-drop."
+
+[node name="HCIDialog" type="AcceptDialog" parent="."]
+title = "Game Design & Accessibility"
+initial_position = 2
+size = Vector2i(600, 410)
+dialog_text = "1. READABLE GAME STATE:\n   Score, combo, lives, sector, timer, route progress, and a contextual action hint stay visible.\n\n2. RESPONSIVE MOVEMENT:\n   Variable-height jump, coyote time, jump buffering, held slide, air fast-drop, and ledge mantle.\n\n3. FAIR OBSTACLE READABILITY:\n   Each obstacle is introduced by a type-specific warning before it reaches the player.\n\n4. PROTECTED NAVIGATION:\n   Pause, restart, menu, and exit actions use clear confirmation dialogs.\n\n5. TOUCH ACCESS:\n   Large on-screen JUMP / SLIDE controls and vertical swipe gestures are supported."
+
+[node name="SettingsDialog" type="AcceptDialog" parent="."]
+title = "Game Settings"
+initial_position = 2
+size = Vector2i(420, 240)
+
+[node name="SettingsVBox" type="VBoxContainer" parent="SettingsDialog"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 408.0
+offset_bottom = 185.0
+theme_override_constants/separation = 14
+
+[node name="DiffLabel" type="Label" parent="SettingsDialog/SettingsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Parkour Speed / Difficulty:"
+
+[node name="DifficultyButton" type="Button" parent="SettingsDialog/SettingsVBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Speed: Normal (1.0x)"
+
+[node name="SoundButton" type="Button" parent="SettingsDialog/SettingsVBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Audio & Music: ON"
+
+[node name="ExitDialog" type="ConfirmationDialog" parent="."]
+title = "Confirm Exit"
+initial_position = 2
+size = Vector2i(400, 150)
+ok_button_text = "Yes, Exit"
+dialog_text = "Are you sure you want to exit Shadowline?"
